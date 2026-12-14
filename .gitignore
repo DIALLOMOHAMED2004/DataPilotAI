@@ -1,0 +1,46 @@
+# Documents de conception privés : partage à valider séparément.
+/DataPilot_*
+/Sources_diagrammes/
+*.zip
+
+# Secrets et configuration locale.
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+
+# Environnements Python, caches et artefacts générés.
+/venv/
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+build/
+dist/
+*.egg-info/
+*.log
+/staticfiles/
+/media/
+
+# Bases locales et sauvegardes.
+*.sqlite3
+*.sqlite3-*
+*.dump
+*.backup
+
+# Dépendances et compilations frontend.
+node_modules/
+.next/
+extract_django_source1.py
+/django_project_source*.txt
+django_project_source.txt
+

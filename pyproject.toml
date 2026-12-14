@@ -1,0 +1,36 @@
+[project]
+name = "datapilot"
+version = "0.1.0"
+description = "Socle backend de DataPilot"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "Django==5.2.20",
+    "djangorestframework==3.18.3",
+    "psycopg[binary]==3.3.10",
+    "celery[redis]==5.7.0",
+    "gunicorn==27.0.1",
+]
+# drf-spectacular : vérifier le support de DRF 3.18 avant son ajout en P1.1-E.
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-django==4.14.0",
+    "ruff==0.17.7",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py312"
+extend-exclude = ["venv", ".venv-*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+pythonpath = ["."]
+addopts = "--strict-config --strict-markers"
+norecursedirs = ["venv", ".venv", ".venv-*", ".git", "node_modules"]
